@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikStick — 8 Pantallas Interactivas (Mockup & Filosofía UX)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background glow particles -->
+  <div class="ambient-glow cyan-glow"></div>
+  <div class="ambient-glow pink-glow"></div>
+  <div class="ambient-glow purple-glow"></div>
+
+  <div class="app-container">
+    <!-- TOP HEADER -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="brand-logo-mini">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="url(#bolt-grad)" stroke="none"/>
+            <defs>
+              <linearGradient id="bolt-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00f2fe"/>
+                <stop offset="100%" stop-color="#fe2c55"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TikStick</span>
+          <span class="brand-badge">UX PROTOTYPE v2.0</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sound-toggle" class="hdr-btn" title="Activar/Desactivar Sonido">
+          <span class="btn-icon">🔊</span>
+          <span class="btn-lbl">Audio Háptico</span>
+        </button>
+        <button id="btn-auto-tour" class="hdr-btn glow-accent" title="Reproducir Tour Automático">
+          <span class="btn-icon">▶️</span>
+          <span class="btn-lbl">Tour Automático</span>
+        </button>
+        <button id="btn-reset-flow" class="hdr-btn" title="Reiniciar desde Splash">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-lbl">Reiniciar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN DUAL-PANE SHOWCASE -->
+    <main class="showcase-layout">
+      
+      <!-- LEFT: SMARTPHONE DEVICE MOCKUP -->
+      <section class="phone-stage">
+        <!-- Quick screen selector pills above the phone -->
+        <div class="screen-pill-selector">
+          <span class="pill-title">Pantalla rápida:</span>
+          <div class="pill-scroll" id="screen-pills">
+            <button class="screen-pill active" data-screen="1">1. Splash</button>
+            <button class="screen-pill" data-screen="2">2. Home</button>
+            <button class="screen-pill" data-screen="3">3. TikTok WebView</button>
+            <button class="screen-pill" data-screen="4">4. Enlace Video</button>
+            <button class="screen-pill" data-screen="5">5. Extracción</button>
+            <button class="screen-pill" data-screen="6">6. Grid Stickers</button>
+            <button class="screen-pill" data-screen="7">7. Pack Builder</button>
+            <button class="screen-pill" data-screen="8">8. WhatsApp Éxito</button>
+          </div>
+        </div>
+
+        <!-- Phone Hardware Shell -->
+        <div class="phone-frame">
+          <div class="phone-reflection"></div>
+          <div class="phone-speaker"></div>
+          
+          <!-- Dynamic Island / Punchhole -->
+          <div class="dynamic-island">
+            <div class="island-camera"></div>
+            <div class="island-indicator"></div>
+          </div>
+
+          <!-- Phone Screen Glass Body -->
+          <div class="phone-screen" id="phone-screen-viewport">
+            
+            <!-- Mobile Status Bar -->
+            <div class="status-bar">
+              <span class="status-time" id="device-clock">09:41</span>
+              <div class="status-icons">
+                <span class="status-icon">5G</span>
+                <span class="status-icon">📶</span>
+                <span class="status-icon">🔋 98%</span>
+              </div>
+            </div>
+
+            <!-- SCREENS CONTAINER -->
+            <div class="screens-carousel" id="screens-carousel">
+              
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 1: SPLASH & 3 PROMESAS DE VALOR
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view active" id="screen-1" data-title="Splash Screen" data-step="1">
+                <div class="splash-content">
+                  <div class="splash-glow-aura"></div>
+                  
+                  <div class="splash-logo-box">
+                    <div class="cyber-logo-icon">
+                      <svg viewBox="0 0 24 24" width="56" height="56" fill="none">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="url(#splash-bolt)" />
+                        <defs>
+                          <linearGradient id="splash-bolt" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00f2fe"/>
+                            <stop offset="50%" stop-color="#25f4ee"/>
+                            <stop offset="100%" stop-color="#fe2c55"/>
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                    <div class="cyber-scanline"></div>
+                  </div>
+
+                  <h1 class="splash-title">TikStick</h1>
+                  <p class="splash-subtitle">De TikTok a WhatsApp en 1 toque</p>
+
+                  <!-- 3 Value Promises -->
+                  <div class="promises-list">
+                    <div class="promise-item">
+                      <div class="promise-icon">⚡</div>
+                      <div class="promise-text">
+                        <strong>100% Automático</strong>
+                        <span>Sin recortar ni procesar manualmente</span>
+                      </div>
+                    </div>
+                    <div class="promise-item">
+                      <div class="promise-icon">🎬</div>
+                      <div class="promise-text">
+                        <strong>Stickers Animados HD</strong>
+                        <span>WebP optimizados y ultra fluidos</span>
+                      </div>
+                    </div>
+                    <div class="promise-item">
+                      <div class="promise-icon">🛡️</div>
+                      <div class="promise-text">
+                        <strong>Directo a WhatsApp</strong>
+                        <span>Exportación nativa certificada</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="splash-footer">
+                    <button class="btn-primary-neon pulse-btn" onclick="navigateTo(2)">
+                      <span>Comenzar Ahora</span>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="splash-version">v2.0 • Ultra Fast & Privado</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 2: HOME (LOS 3 ORÍGENES)
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-2" data-title="Home — Orígenes" data-step="2">
+                <div class="home-content">
+                  <!-- User Bar -->
+                  <div class="home-topbar">
+                    <div class="user-greeting">
+                      <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="avatar" />
+                        <span class="online-dot"></span>
+                      </div>
+                      <div class="user-info">
+                        <span class="user-sub">¡Hola de nuevo!</span>
+                        <span class="user-name">@mariana_creativa</span>
+                      </div>
+                    </div>
+                    <button class="icon-round-btn" title="Configuración">⚙️</button>
+                  </div>
+
+                  <div class="home-hero-badge">
+                    <span>⚡ ¿Qué stickers quieres crear hoy?</span>
+                  </div>
+
+                  <!-- 3 Orígenes Cards -->
+                  <div class="origins-container">
+                    <!-- Origin 1: Mis Favoritos -->
+                    <div class="origin-card featured-origin" onclick="navigateTo(3)">
+                      <div class="origin-tag">⭐ RECOMENDADO • 1-TOQUE</div>
+                      <div class="origin-body">
+                        <div class="origin-icon-box origin-fav">⭐</div>
+                        <div class="origin-details">
+                          <h3>Mis Favoritos de TikTok</h3>
+                          <p>Sincroniza y extrae tus stickers guardados en tu cuenta oficial</p>
+                        </div>
+                      </div>
+                      <div class="origin-action-row">
+                        <span class="origin-hint">34 stickers listos</span>
+                        <span class="origin-arrow">Importar →</span>
+                      </div>
+                    </div>
+
+                    <!-- Origin 2: Desde un Video -->
+                    <div class="origin-card" onclick="navigateTo(4)">
+                      <div class="origin-tag tag-link">🔗 COMENTARIOS VIRALES</div>
+                      <div class="origin-body">
+                        <div class="origin-icon-box origin-link">🔗</div>
+                        <div class="origin-details">
+                          <h3>Desde un Enlace</h3>
+                          <p>Pega el link de cualquier video y extrae stickers de sus comentarios</p>
+                        </div>
+                      </div>
+                      <div class="origin-action-row">
+                        <span class="origin-hint">Pega URL o comparte</span>
+                        <span class="origin-arrow">Escanear →</span>
+                      </div>
+                    </div>
+
+                    <!-- Origin 3: Crear desde Video -->
+                    <div class="origin-card" onclick="startVideoCropDemo()">
+                      <div class="origin-tag tag-video">🎬 CONVERTIDOR INTELIGENTE</div>
+                      <div class="origin-body">
+                        <div class="origin-icon-box origin-video">🎬</div>
+                        <div class="origin-details">
+                          <h3>Crear desde Video</h3>
+                          <p>Corta un fragmento viral (hasta 5s) y transfórmalo en sticker animado</p>
+                        </div>
+                      </div>
+                      <div class="origin-action-row">
+                        <span class="origin-hint">De galería o link</span>
+                        <span class="origin-arrow">Crear →</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Recent Packs Quick Row -->
+                  <div class="recent-packs-section">
+                    <div class="section-hdr">
+                      <h4>Tus Packs en WhatsApp</h4>
+                      <span class="see-all">Ver todos (3)</span>
+                    </div>
+                    <div class="recent-packs-scroll">
+                      <div class="pack-mini-pill" onclick="navigateTo(8)">
+                        <span class="pack-mini-emoji">🐱</span>
+                        <span class="pack-mini-name">Gatitos Virales</span>
+                        <span class="pack-mini-count">30</span>
+                      </div>
+                      <div class="pack-mini-pill" onclick="navigateTo(8)">
+                        <span class="pack-mini-emoji">🐸</span>
+                        <span class="pack-mini-name">Memes 2026</span>
+                        <span class="pack-mini-count">24</span>
+                      </div>
+                      <div class="pack-mini-pill" onclick="navigateTo(8)">
+                        <span class="pack-mini-emoji">✨</span>
+                        <span class="pack-mini-name">Reacciones HD</span>
+                        <span class="pack-mini-count">18</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 3: WEBVIEW TIKTOK SEGURO (FAVORITOS)
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-3" data-title="WebView Seguro TikTok" data-step="3">
+                <div class="webview-content">
+                  <!-- Simulated Browser Chrome -->
+                  <div class="browser-chrome">
+                    <button class="browser-nav-btn" onclick="navigateTo(2)">←</button>
+                    <div class="browser-address-bar">
+                      <span class="ssl-lock">🔒</span>
+                      <span class="browser-url">tiktok.com/login</span>
+                    </div>
+                    <button class="browser-nav-btn" title="Recargar">↻</button>
+                  </div>
+
+                  <!-- Security Callout Banner -->
+                  <div class="security-callout">
+                    <div class="security-icon">🛡️</div>
+                    <div class="security-text">
+                      <strong>Privacidad Blindada</strong>
+                      <p>Cookies cifradas de solo lectura. TikStick <strong>nunca</strong> ve tu contraseña ni publica nada. Almacenado seguro en Android Keystore.</p>
+                    </div>
+                  </div>
+
+                  <!-- Simulated TikTok Web Interface -->
+                  <div class="tiktok-simulated-view">
+                    <div class="tt-header">
+                      <div class="tt-logo">
+                        <span class="tt-note">🎵</span> TikTok
+                      </div>
+                      <span class="tt-session-pill">Sesión Segura</span>
+                    </div>
+
+                    <div class="tt-profile-card">
+                      <div class="tt-avatar-box">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" alt="avatar" />
+                        <span class="tt-badge">✓</span>
+                      </div>
+                      <h3 class="tt-username">Mariana Creativa</h3>
+                      <span class="tt-handle">@mariana_creativa</span>
+                      <div class="tt-stats-row">
+                        <div><strong>142</strong><span>Siguiendo</span></div>
+                        <div><strong>18.4K</strong><span>Seguidores</span></div>
+                        <div><strong>249K</strong><span>Likes</span></div>
+                      </div>
+                    </div>
+
+                    <!-- Detected Favorites Box -->
+                    <div class="tt-favorites-preview">
+                      <div class="fav-header">
+                        <span>⭐ Stickers en tus Favoritos</span>
+                        <span class="fav-count-badge">34 encontrados</span>
+                      </div>
+                      <div class="fav-mini-grid">
+                        <div class="fav-thumb anim-wiggle">🐱</div>
+                        <div class="fav-thumb anim-bounce">🔥</div>
+                        <div class="fav-thumb anim-pulse">🥑</div>
+                        <div class="fav-thumb anim-spin-slow">✨</div>
+                        <div class="fav-thumb anim-wiggle">🐸</div>
+                        <div class="fav-thumb anim-bounce">+29</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Sync Button -->
+                  <div class="webview-footer">
+                    <button class="btn-primary-neon" onclick="startExtraction('favoritos')">
+                      <span>⚡ Sincronizar mis Favoritos (34)</span>
+                    </button>
+                    <button class="btn-ghost-small" onclick="navigateTo(2)">Cancelar y volver</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 4: ENTRADA DE LINK (DESDE VIDEO)
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-4" data-title="Entrada de Link" data-step="4">
+                <div class="link-entry-content">
+                  <div class="screen-header">
+                    <button class="back-btn" onclick="navigateTo(2)">←</button>
+                    <h2>Extraer de Video</h2>
+                    <div style="width:24px"></div>
+                  </div>
+
+                  <p class="section-desc">Pega el link de cualquier video de TikTok. Escanearemos los stickers animados más divertidos de sus comentarios.</p>
+
+                  <!-- Link Input Box with Paste Button -->
+                  <div class="input-card">
+                    <label for="tiktok-link-input">Enlace de TikTok:</label>
+                    <div class="input-row">
+                      <input type="text" id="tiktok-link-input" value="https://vm.tiktok.com/ZM8xQ91L2/" placeholder="https://vm.tiktok.com/..." />
+                      <button id="btn-paste-clipboard" class="btn-paste" onclick="simulatePaste()">
+                        <span>📋 Pegar</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Detected Video Preview Card -->
+                  <div class="video-preview-card">
+                    <div class="video-thumb-container">
+                      <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=400&auto=format&fit=crop&q=80" alt="capybara" />
+                      <span class="video-duration">0:42</span>
+                      <div class="play-overlay">▶</div>
+                    </div>
+                    <div class="video-details">
+                      <div class="video-author">
+                        <span class="author-avatar">🐹</span>
+                        <span class="author-name">@capybara_vibes</span>
+                      </div>
+                      <h4 class="video-title">Capybara bailando bajo la lluvia tropical 🌧️✨</h4>
+                      <div class="video-metrics">
+                        <span>❤️ 2.4M</span>
+                        <span>💬 18.2K comentarios</span>
+                        <span>↗️ 340K</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Scanner Status Tag -->
+                  <div class="scanner-detected-pill">
+                    <span class="pulse-indicator"></span>
+                    <span>✨ <strong>18 stickers animados</strong> detectados en comentarios</span>
+                  </div>
+
+                  <div class="link-footer">
+                    <button class="btn-primary-neon" onclick="startExtraction('link')">
+                      <span>🚀 Escanear y Extraer Stickers</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 5: EXTRACCIÓN ANIMADA (RADAR + CONTADOR + LOGS)
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-5" data-title="Extracción Animada" data-step="5">
+                <div class="extraction-content">
+                  <div class="extraction-header">
+                    <span class="badge-extracting">ESCANEANDO EN VIVO</span>
+                    <h2>Extrayendo Stickers</h2>
+                    <p class="extracting-sub">Conectando con servidores y optimizando formato...</p>
+                  </div>
+
+                  <!-- Cyber Radar Simulation -->
+                  <div class="radar-container">
+                    <div class="radar-circle ring-3"></div>
+                    <div class="radar-circle ring-2"></div>
+                    <div class="radar-circle ring-1"></div>
+                    <div class="radar-sweep"></div>
+                    
+                    <!-- Radar Blips (Popping dots) -->
+                    <div class="radar-blip blip-1"></div>
+                    <div class="radar-blip blip-2"></div>
+                    <div class="radar-blip blip-3"></div>
+                    <div class="radar-blip blip-4"></div>
+                    <div class="radar-blip blip-5"></div>
+
+                    <!-- Center Counter -->
+                    <div class="radar-center-hub">
+                      <span class="hub-number" id="extraction-counter">0</span>
+                      <span class="hub-label">Stickers</span>
+                    </div>
+                  </div>
+
+                  <!-- Progress Bar -->
+                  <div class="extraction-progress-wrap">
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" id="extraction-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-labels">
+                      <span id="extraction-percent-text">0%</span>
+                      <span id="extraction-status-text">Iniciando escaneo...</span>
+                    </div>
+                  </div>
+
+                  <!-- Subtle Monospaced Technical Log Feed (Filosofía: el usuario ve progreso sin saturarse) -->
+                  <div class="tech-log-console">
+                    <div class="console-hdr">
+                      <span class="console-dot green"></span>
+                      <span class="console-title">Pipeline de Optimización Silenciosa</span>
+                    </div>
+                    <div class="console-body" id="tech-log-lines">
+                      <div class="log-line">[09:41:02] Conectando a CDN seguro de TikTok...</div>
+                    </div>
+                  </div>
+
+                  <!-- Skip / Fast Forward for Demo -->
+                  <div class="extraction-controls">
+                    <button class="btn-ghost-small" onclick="finishExtractionInstantly()">
+                      ⚡ Acelerar al 100%
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 6: GRID DE SELECCIÓN DE STICKERS (18 ITEMS)
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-6" data-title="Grid de Selección" data-step="6">
+                <div class="grid-content">
+                  <div class="grid-topbar">
+                    <button class="back-btn" onclick="navigateTo(2)">←</button>
+                    <div class="grid-title-group">
+                      <h2>Stickers Encontrados</h2>
+                      <span class="grid-subtitle" id="grid-available-count">18 disponibles</span>
+                    </div>
+                    <button class="icon-round-btn" id="btn-toggle-select-all" onclick="toggleSelectAll()">
+                      ✓✓
+                    </button>
+                  </div>
+
+                  <!-- Filter / Selection Control Row -->
+                  <div class="selection-actions-bar">
+                    <button class="btn-filter-pill active" onclick="filterStickers('all')">Todos (18)</button>
+                    <button class="btn-filter-pill" onclick="filterStickers('anim')">Animados (14)</button>
+                    <button class="btn-filter-pill" onclick="filterStickers('memes')">Memes</button>
+                    <button class="btn-select-all-text" id="btn-select-all-lbl" onclick="toggleSelectAll()">
+                      Seleccionar Todos
+                    </button>
+                  </div>
+
+                  <!-- 18 Sample Stickers Grid with Animations -->
+                  <div class="stickers-grid" id="stickers-container">
+                    <!-- Injected dynamically via app.js -->
+                  </div>
+
+                  <!-- Sticky Floating Action Bar -->
+                  <div class="grid-floating-bar">
+                    <div class="selection-summary">
+                      <span class="selected-count-badge" id="selected-badge-count">18</span>
+                      <div class="selection-text-group">
+                        <strong>Stickers listos</strong>
+                        <span id="pack-split-hint">1 paquete de WhatsApp</span>
+                      </div>
+                    </div>
+                    <button class="btn-primary-neon btn-compact" id="btn-proceed-pack" onclick="navigateTo(7)">
+                      <span>Crear Pack 📦</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 7: PACK BUILDER (TRAY ICON, ALERTS, LIMIT 30)
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-7" data-title="Pack Builder" data-step="7">
+                <div class="builder-content">
+                  <div class="screen-header">
+                    <button class="back-btn" onclick="navigateTo(6)">←</button>
+                    <h2>Armar Pack WhatsApp</h2>
+                    <div style="width:24px"></div>
+                  </div>
+
+                  <!-- Tray Icon & Pack Info Card -->
+                  <div class="builder-hero-card">
+                    <div class="tray-icon-box" id="tray-icon-preview">
+                      <span class="tray-emoji" id="tray-icon-emoji">🐱</span>
+                      <span class="tray-badge">TRAY</span>
+                    </div>
+                    <div class="builder-meta-fields">
+                      <label for="pack-name-input">Nombre del Pack:</label>
+                      <input type="text" id="pack-name-input" value="Virales TikTok 2026 🔥" maxlength="30" oninput="updatePackName(this.value)" />
+                      <div class="author-row">
+                        <span>Creador: <strong>TikStick • @mariana</strong></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Pack Capacity Progress Bar (0..30) -->
+                  <div class="pack-capacity-card">
+                    <div class="capacity-hdr">
+                      <span>Capacidad de WhatsApp:</span>
+                      <strong id="capacity-counter-text">18 / 30 stickers</strong>
+                    </div>
+                    <div class="capacity-bar-bg">
+                      <div class="capacity-bar-fill" id="capacity-bar-fill" style="width: 60%"></div>
+                    </div>
+                    <div class="capacity-markers">
+                      <span>Mínimo 3</span>
+                      <span>Límite 30</span>
+                    </div>
+                  </div>
+
+                  <!-- Smart Alerts Engine Box -->
+                  <div class="smart-alert-box" id="smart-alert-container">
+                    <!-- Dynamic alert injected based on count -->
+                    <div class="alert-item alert-success" id="alert-normal">
+                      <div class="alert-icon">✅</div>
+                      <div class="alert-body">
+                        <strong>¡Pack en tamaño ideal!</strong>
+                        <span>Contiene 18 stickers (rango óptimo de 3 a 30 por WhatsApp).</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Test Controls for Demonstration -->
+                  <div class="demo-test-box">
+                    <span class="demo-test-title">🧪 Probar Alertas Inteligentes:</span>
+                    <div class="demo-btn-group">
+                      <button class="btn-demo-pill" onclick="simulateSelectionCount(2)">
+                        ⚠️ Menos de 3 (Error)
+                      </button>
+                      <button class="btn-demo-pill" onclick="simulateSelectionCount(18)">
+                        ✅ 18 (Normal)
+                      </button>
+                      <button class="btn-demo-pill" onclick="simulateSelectionCount(34)">
+                        💡 34 (Auto-Split 2 Packs)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Export CTA Button -->
+                  <div class="builder-footer">
+                    <button class="btn-primary-neon btn-whatsapp-export" id="btn-export-whatsapp" onclick="exportToWhatsApp()">
+                      <span class="wa-icon">🟢</span>
+                      <span>Exportar a WhatsApp 📲</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════════
+                   PANTALLA 8: EXPORT / ÉXITO WHATSAPP & CHAT PREVIEW
+                   ════════════════════════════════════════════════════════ -->
+              <div class="screen-view" id="screen-8" data-title="Éxito WhatsApp" data-step="8">
+                <div class="success-content">
+                  <!-- Confetti Container -->
+                  <div class="confetti-canvas" id="confetti-canvas"></div>
+
+                  <div class="success-header">
+                    <div class="success-check-orb anim-bounce">
+                      <span>🎉</span>
+                    </div>
+                    <h2>¡Añadido a WhatsApp!</h2>
+                    <p class="success-pack-title" id="success-pack-name">Virales TikTok 2026 🔥</p>
+                    <span class="success-sub-badge">18 stickers animados listos en tu teclado</span>
+                  </div>
+
+                  <!-- Simulated WhatsApp Chat Bubbles -->
+                  <div class="whatsapp-chat-mock">
+                    <div class="wa-chat-header">
+                      <div class="wa-chat-avatar">👥</div>
+                      <div class="wa-chat-info">
+                        <strong>Grupo de Amigos 🍕</strong>
+                        <span>en línea</span>
+                      </div>
+                    </div>
+
+                    <div class="wa-chat-body">
+                      <!-- Incoming message -->
+                      <div class="wa-bubble wa-incoming">
+                        <span class="wa-sender">Carlos</span>
+                        <p>¿Alguien tiene los stickers nuevos del capybara? 😂</p>
+                        <span class="wa-time">09:42</span>
+                      </div>
+
+                      <!-- Outgoing Sticker 1 -->
+                      <div class="wa-bubble wa-outgoing wa-sticker-bubble">
+                        <div class="wa-sticker-anim anim-wiggle">🐱</div>
+                        <div class="wa-meta">
+                          <span class="wa-time">09:42</span>
+                          <span class="wa-checks">✓✓</span>
+                        </div>
+                      </div>
+
+                      <!-- Outgoing Sticker 2 -->
+                      <div class="wa-bubble wa-outgoing wa-sticker-bubble">
+                        <div class="wa-sticker-anim anim-bounce">🐹</div>
+                        <div class="wa-meta">
+                          <span class="wa-time">09:43</span>
+                          <span class="wa-checks">✓✓</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Success Action Buttons -->
+                  <div class="success-footer-actions">
+                    <button class="btn-primary-neon btn-open-wa" onclick="simulateOpenWhatsApp()">
+                      <span>🟢 Abrir en WhatsApp</span>
+                    </button>
+                    <button class="btn-secondary-outline" onclick="sharePackDemo()">
+                      <span>↗️ Compartir con Amigos</span>
+                    </button>
+                    <button class="btn-ghost-small" onclick="navigateTo(2)">
+                      🔄 Crear otro paquete
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div> <!-- END SCREENS CAROUSEL -->
+
+            <!-- Bottom Home Indicator Bar -->
+            <div class="home-indicator"></div>
+          </div> <!-- END PHONE SCREEN -->
+        </div> <!-- END PHONE FRAME -->
+      </section>
+
+      <!-- RIGHT: LIVE SYNCHRONIZED PRESENTATION & PHILOSOPHY PANEL -->
+      <aside class="presenter-panel">
+        <div class="panel-header">
+          <div class="panel-badge-row">
+            <span class="panel-badge">FILOSOFÍA & ARQUITECTURA</span>
+            <span class="current-step-indicator" id="notes-step-indicator">Paso 1 de 8</span>
+          </div>
+          <h2 class="panel-title" id="notes-screen-title">1. Splash Screen & Promesas</h2>
+        </div>
+
+        <!-- Navigation Tabs in Side Panel -->
+        <div class="panel-tabs-nav" id="panel-tabs">
+          <button class="panel-tab-btn active" data-step="1">1. Splash</button>
+          <button class="panel-tab-btn" data-step="2">2. Home</button>
+          <button class="panel-tab-btn" data-step="3">3. TikTok Web</button>
+          <button class="panel-tab-btn" data-step="4">4. Enlace</button>
+          <button class="panel-tab-btn" data-step="5">5. Extracción</button>
+          <button class="panel-tab-btn" data-step="6">6. Grid</button>
+          <button class="panel-tab-btn" data-step="7">7. Pack Builder</button>
+          <button class="panel-tab-btn" data-step="8">8. WhatsApp</button>
+        </div>
+
+        <!-- Dynamic Explanatory Content -->
+        <div class="panel-body" id="panel-notes-content">
+          <!-- Injected dynamically via app.js -->
+        </div>
+
+        <!-- Panel Footer with 3-Tap Philosophy Guarantee -->
+        <div class="panel-footer">
+          <div class="three-taps-card">
+            <div class="three-taps-hdr">
+              <span class="taps-icon">⚡</span>
+              <strong>Regla de Oro: Máximo 3 Toques</strong>
+            </div>
+            <div class="taps-flow">
+              <span class="tap-step">1. Origen</span>
+              <span class="tap-arrow">➔</span>
+              <span class="tap-step">2. Selección</span>
+              <span class="tap-arrow">➔</span>
+              <span class="tap-step highlight">3. WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
